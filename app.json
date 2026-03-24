@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "Light Todo",
+    "navigationBarBackgroundColor": "#F6EFE7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F3ECE3",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

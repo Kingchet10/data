@@ -1,0 +1,91 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero__eyebrow">LIGHT TODO</view>
+    <view class="hero__title">{{greeting}}</view>
+    <view class="hero__subtitle">{{todayLabel}}</view>
+
+    <view class="hero__stats">
+      <view class="stat-card">
+        <text class="stat-card__number">{{totalCount}}</text>
+        <text class="stat-card__label">All tasks</text>
+      </view>
+      <view class="stat-card stat-card--accent">
+        <text class="stat-card__number">{{remainingCount}}</text>
+        <text class="stat-card__label">Open</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-card__number">{{completedCount}}</text>
+        <text class="stat-card__label">Done</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card composer">
+    <input
+      class="composer__input"
+      placeholder="Try: review resume or reply to client"
+      maxlength="40"
+      value="{{draft}}"
+      bindinput="onDraftInput"
+      bindconfirm="addTodo"
+      confirm-type="done"
+    />
+    <button class="primary-button" bindtap="addTodo">Add</button>
+  </view>
+
+  <view class="card">
+    <view class="filters">
+      <view class="chip {{filter === 'all' ? 'chip--active' : ''}}" data-filter="all" bindtap="changeFilter">All</view>
+      <view class="chip {{filter === 'active' ? 'chip--active' : ''}}" data-filter="active" bindtap="changeFilter">Open</view>
+      <view class="chip {{filter === 'done' ? 'chip--active' : ''}}" data-filter="done" bindtap="changeFilter">Done</view>
+    </view>
+
+    <view wx:if="{{visibleTodos.length > 0}}" class="todo-list">
+      <view class="todo-item" wx:for="{{visibleTodos}}" wx:key="id">
+        <view class="todo-item__main" data-id="{{item.id}}" bindtap="toggleTodo">
+          <view class="todo-item__check {{item.completed ? 'todo-item__check--done' : ''}}">
+            <text wx:if="{{item.completed}}">OK</text>
+          </view>
+          <view class="todo-item__content">
+            <text class="todo-item__title {{item.completed ? 'todo-item__title--done' : ''}}">{{item.title}}</text>
+            <text class="todo-item__time">Created at {{item.createdAtLabel}}</text>
+          </view>
+        </view>
+
+        <view class="todo-item__actions">
+          <button class="tiny-button" size="mini" data-id="{{item.id}}" bindtap="startEdit">Edit</button>
+          <button class="tiny-button tiny-button--danger" size="mini" data-id="{{item.id}}" bindtap="deleteTodo">Delete</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <view class="empty-state__icon">+</view>
+      <view class="empty-state__title">No tasks yet</view>
+      <view class="empty-state__desc">Add one small goal above and start now.</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{completedCount > 0}}">
+    <button class="ghost-button" bindtap="clearCompleted">Clear completed tasks</button>
+  </view>
+
+  <view class="tips">Data is stored locally in WeChat on this device.</view>
+
+  <view wx:if="{{editingId}}" class="sheet-mask" bindtap="cancelEdit"></view>
+  <view wx:if="{{editingId}}" class="sheet" catchtap="noop">
+    <view class="sheet__title">Rename task</view>
+    <input
+      class="sheet__input"
+      maxlength="40"
+      value="{{editDraft}}"
+      bindinput="onEditInput"
+      bindconfirm="submitEdit"
+      focus="{{true}}"
+    />
+    <view class="sheet__actions">
+      <button class="sheet__button sheet__button--ghost" bindtap="cancelEdit">Cancel</button>
+      <button class="sheet__button sheet__button--primary" bindtap="submitEdit">Save</button>
+    </view>
+  </view>
+</view>

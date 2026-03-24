@@ -1,0 +1,9 @@
+{
+  "desc": "Light Todo sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}
